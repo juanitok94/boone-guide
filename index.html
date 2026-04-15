@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downtown Boone, NC — King Street Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Serif+4:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg:       #0f1923;
+      --color-surface:  #1a2535;
+      --color-surface2: #1f2d40;
+      --color-primary:  #4a90c4;
+      --color-accent:   #e8c47a;
+      --color-text:     #f0ece3;
+      --color-muted:    #7a8fa6;
+      --color-coffee:   #c4813a;
+      --color-green:    #5aab6e;
+      --color-ink:      #9b59b6;
+      --color-food:     #e05c45;
+      --color-clothing: #e8c47a;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Source Serif 4', Georgia, serif;
+      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+      --radius: 10px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ─────────────────────────────────── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 3rem 1.5rem 2.5rem;
+      background: linear-gradient(180deg, #0a1018 0%, var(--color-bg) 100%);
+      border-bottom: 1px solid rgba(74,144,196,0.15);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(74,144,196,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 7vw, 4.5rem);
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .hero-sub {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      color: var(--color-muted);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      color: var(--color-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-divider::before,
+    .hero-divider::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--color-muted));
+    }
+    .hero-divider::before { background: linear-gradient(to left, transparent, var(--color-muted)); }
+
+    /* ── CONTROLS ─────────────────────────────── */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 25, 35, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(74,144,196,0.12);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .controls-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    #search {
+      width: 100%;
+      background: var(--color-surface);
+      border: 1px solid rgba(74,144,196,0.2);
+      border-radius: var(--radius);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 0.6rem 1rem 0.6rem 2.4rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    #search::placeholder { color: var(--color-muted); }
+    #search:focus { border-color: var(--color-primary); }
+
+    /* Filter tabs */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      background: var(--color-surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 999px;
+      color: var(--color-muted);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.4rem 1rem;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      background: var(--color-surface2);
+      color: var(--color-text);
+    }
+
+    .filter-btn.active {
+      color: var(--color-bg);
+      border-color: transparent;
+    }
+
+    .filter-btn[data-cat="all"].active     { background: var(--color-primary); }
+    .filter-btn[data-cat="coffee"].active  { background: var(--color-coffee); }
+    .filter-btn[data-cat="food"].active    { background: var(--color-food); }
+    .filter-btn[data-cat="tattoo"].active  { background: var(--color-ink); }
+    .filter-btn[data-cat="clothing"].active{ background: var(--color-clothing); color: #1a1a1a; }
+    .filter-btn[data-cat="dispensary"].active { background: var(--color-green); }
+
+    /* Sort */
+    .sort-wrap {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sort-label {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+      font-family: var(--font-mono);
+    }
+
+    .sort-btn {
+      background: var(--color-surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      color: var(--color-muted);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.3rem 0.7rem;
+      transition: all 0.15s;
+    }
+
+    .sort-btn:hover,
+    .sort-btn.active {
+      background: var(--color-surface2);
+      color: var(--color-text);
+      border-color: rgba(74,144,196,0.3);
+    }
+
+    /* Controls row */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .controls-row .filter-bar { flex: 1; }
+
+    /* ── GRID ──────────────────────────────────── */
+    .grid-section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .result-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--color-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.25rem;
+    }
+
+    #grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    /* ── CARD ──────────────────────────────────── */
+    .card {
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 10px 32px rgba(0,0,0,0.55);
+    }
+
+    /* Left accent border */
+    .card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: var(--radius) 0 0 var(--radius);
+      background: var(--cat-color, var(--color-primary));
+    }
+
+    .card-body {
+      padding: 1.1rem 1.1rem 1.1rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.25;
+      flex: 1;
+    }
+
+    .card-badge {
+      flex: 0 0 auto;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .stars {
+      color: var(--color-accent);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+    }
+
+    .rating-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+
+    .card-address {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--color-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+      display: block;
+    }
+
+    .card-address:hover { color: var(--color-primary); }
+
+    .card-hours {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .btn-call,
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.7rem;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .btn-call {
+      background: rgba(74,144,196,0.12);
+      color: var(--color-primary);
+      border: 1px solid rgba(74,144,196,0.25);
+    }
+
+    .btn-map {
+      background: rgba(232,196,122,0.10);
+      color: var(--color-accent);
+      border: 1px solid rgba(232,196,122,0.2);
+    }
+
+    .btn-call:hover,
+    .btn-map:hover { opacity: 0.75; }
+
+    .btn-call.hidden { display: none; }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      color: var(--color-muted);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.45rem;
+    }
+
+    /* Category colors on card */
+    .cat-coffee    { --cat-color: var(--color-coffee); }
+    .cat-food      { --cat-color: var(--color-food); }
+    .cat-tattoo    { --cat-color: var(--color-ink); }
+    .cat-clothing  { --cat-color: var(--color-clothing); }
+    .cat-dispensary{ --cat-color: var(--color-green); }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--color-muted);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.1rem;
+      grid-column: 1 / -1;
+    }
+
+    /* Hidden */
+    .card.hidden { display: none; }
+
+    /* ── FOOTER ────────────────────────────────── */
+    footer {
+      background: #090e14;
+      border-top: 1px solid rgba(74,144,196,0.1);
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--color-accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    /* ── RESPONSIVE ────────────────────────────── */
+    @media (min-width: 480px) {
+      #grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      #grid { grid-template-columns: repeat(3, 1fr); }
+      .controls-inner { flex-direction: row; align-items: center; }
+      .search-wrap { width: 240px; flex: 0 0 240px; }
+      .controls-row { flex: 1; }
+    }
+
+    @media (min-width: 1200px) {
+      #grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────── -->
+<header class="hero">
+  <p class="hero-eyebrow">Boone, North Carolina &bull; 28607</p>
+  <h1 class="hero-title">Downtown <em>Boone</em></h1>
+  <p class="hero-sub">King Street &amp; Surrounding Blocks &mdash; Your Local Guide</p>
+  <div class="hero-divider">&#10022; Appalachian Mountain Town &#10022;</div>
+</header>
+
+<!-- ── CONTROLS ───────────────────────────────── -->
+<nav class="controls" aria-label="Filter and search">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <span class="search-icon">&#128269;</span>
+      <input
+        type="search"
+        id="search"
+        placeholder="Search businesses&hellip;"
+        aria-label="Search businesses"
+        autocomplete="off"
+      />
+    </div>
+    <div class="controls-row">
+      <div class="filter-bar" role="group" aria-label="Category filter">
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="coffee">&#9749; Coffee</button>
+        <button class="filter-btn" data-cat="food">&#127869;&#65039; Food &amp; Drink</button>
+        <button class="filter-btn" data-cat="tattoo">&#129502; Tattoo &amp; Ink</button>
+        <button class="filter-btn" data-cat="clothing">&#128247; Clothing</button>
+        <button class="filter-btn" data-cat="dispensary">&#127807; Dispensary</button>
+      </div>
+      <div class="sort-wrap">
+        <span class="sort-label">Sort:</span>
+        <button class="sort-btn active" data-sort="alpha">A–Z</button>
+        <button class="sort-btn" data-sort="rating">&#11088; Rating</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── GRID ───────────────────────────────────── -->
+<main class="grid-section">
+  <p class="result-count" id="result-count"></p>
+  <div id="grid" role="list" aria-label="Business listings"></div>
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <p class="footer-title">King Street, Boone NC 28607</p>
+  <p class="footer-sub">Appalachian State University &bull; Blue Ridge Mountains</p>
+</footer>
+
+<script>
+  // ── DATA ─────────────────────────────────────
+  const BUSINESSES = [
+    {
+      id: "drip-coffee",
+      name: "Drip Coffee Bar",
+      address: "642 W King St, Boone, NC 28607",
+      category: "coffee",
+      rating: 4.1,
+      phone: "+18288653747",
+      hours: "Mon–Fri 7am–6pm, Sat–Sun 7am–7pm",
+      tags: ["espresso", "local", "downtown"],
+      mapsQuery: "Drip+Coffee+Bar+642+W+King+St+Boone+NC"
+    },
+    {
+      id: "common-good-espresso",
+      name: "Common Good Espresso + Nosh Bar",
+      address: "685 W King St, Boone, NC 28607",
+      category: "coffee",
+      rating: 4.4,
+      phone: "+18287013300",
+      hours: "Mon–Fri 7am–5pm, Sat–Sun 8am–5pm",
+      tags: ["espresso", "food", "nosh"],
+      mapsQuery: "Common+Good+Espresso+Nosh+Bar+685+W+King+St+Boone+NC"
+    },
+    {
+      id: "rooted-on-king",
+      name: "Rooted on King",
+      address: "659 W King St, Boone, NC 28607",
+      category: "coffee",
+      rating: 4.3,
+      phone: "",
+      hours: "Mon–Sat 7am–6pm, Sun 8am–5pm",
+      tags: ["coffee", "local", "plants"],
+      mapsQuery: "Rooted+on+King+659+W+King+St+Boone+NC"
+    },
+    {
+      id: "mos-cloud-cafe",
+      name: "Mo's Cloud Cafe",
+      address: "494 W King St, Boone, NC 28607",
+      category: "coffee",
+      rating: 4.2,
+      phone: "",
+      hours: "Mon–Fri 7am–7pm, Sat–Sun 8am–7pm",
+      tags: ["coffee", "cafe", "cozy"],
+      mapsQuery: "Mo's+Cloud+Cafe+494+W+King+St+Boone+NC"
+    },
+    {
+      id: "wild-craft-eatery",
+      name: "Wild Craft Eatery",
+      address: "506 W King St, Boone, NC 28607",
+      category: "food",
+      rating: 4.5,
+      phone: "+18282627476",
+      hours: "Tue–Sun 11am–9pm",
+      tags: ["farm-to-table", "local", "craft"],
+      mapsQuery: "Wild+Craft+Eatery+506+W+King+St+Boone+NC"
+    },
+    {
+      id: "the-social-boone",
+      name: "The Social Boone",
+      address: "585 W King St, Boone, NC 28607",
+      category: "food",
+      rating: 4.0,
+      phone: "+18288658060",
+      hours: "Mon–Thu 11am–10pm, Fri–Sat 11am–11pm, Sun 11am–9pm",
+      tags: ["bar", "burgers", "social"],
+      mapsQuery: "The+Social+Boone+585+W+King+St+Boone+NC"
+    },
+    {
+      id: "vidalia",
+      name: "Vidalia",
+      address: "831 W King St, Boone, NC 28607",
+      category: "food",
+      rating: 4.3,
+      phone: "+18288656710",
+      hours: "Tue–Sun 5pm–10pm",
+      tags: ["southern", "dinner", "upscale"],
+      mapsQuery: "Vidalia+831+W+King+St+Boone+NC"
+    },
+    {
+      id: "southend-brewing",
+      name: "SouthEnd Brewing Co.",
+      address: "747 W King St, Boone, NC 28607",
+      category: "food",
+      rating: 4.1,
+      phone: "+18288654677",
+      hours: "Mon–Thu 11am–10pm, Fri–Sat 11am–11pm, Sun 12pm–9pm",
+      tags: ["brewery", "craft beer", "pub food"],
+      mapsQuery: "SouthEnd+Brewing+747+W+King+St+Boone+NC"
+    },
+    {
+      id: "the-local",
+      name: "The Local",
+      address: "179 Howard St, Boone, NC 28607",
+      category: "food",
+      rating: 4.2,
+      phone: "+18289638960",
+      hours: "Mon–Sat 11am–10pm, Sun 11am–9pm",
+      tags: ["neighborhood", "bar", "local"],
+      mapsQuery: "The+Local+179+Howard+St+Boone+NC"
+    },
+    {
+      id: "noble-tattoos",
+      name: "Noble Tattoos & Piercings",
+      address: "432 W King St, Boone, NC 28607",
+      category: "tattoo",
+      rating: 4.6,
+      phone: "+18282642001",
+      hours: "Mon–Sat 11am–8pm, Sun 12pm–6pm",
+      tags: ["tattoo", "piercing", "custom"],
+      mapsQuery: "Noble+Tattoos+Piercings+432+W+King+St+Boone+NC"
+    },
+    {
+      id: "elevated-body-art",
+      name: "Elevated Body Art",
+      address: "740 W King St, Boone, NC 28607",
+      category: "tattoo",
+      rating: 4.4,
+      phone: "+18288658744",
+      hours: "Tue–Sat 11am–7pm",
+      tags: ["tattoo", "fine line", "artist"],
+      mapsQuery: "Elevated+Body+Art+740+W+King+St+Boone+NC"
+    },
+    {
+      id: "primal-flame-tattoo",
+      name: "Primal Flame Tattoo",
+      address: "1434 NC-105, Unit 5, Boone, NC 28607",
+      category: "tattoo",
+      rating: 4.7,
+      phone: "+18284143040",
+      hours: "Mon–Sat 10am–7pm",
+      tags: ["tattoo", "custom", "experienced"],
+      mapsQuery: "Primal+Flame+Tattoo+1434+NC-105+Boone+NC"
+    },
+    {
+      id: "lililu-on-king",
+      name: "Lililu on King",
+      address: "549 W King St, Boone, NC 28607",
+      category: "clothing",
+      rating: 4.5,
+      phone: "+18284140900",
+      hours: "Mon–Sat 10am–7pm, Sun 11am–5pm",
+      tags: ["boutique", "women's", "fashion"],
+      mapsQuery: "Lililu+on+King+549+W+King+St+Boone+NC"
+    },
+    {
+      id: "boone-belles",
+      name: "Boone Belles",
+      address: "617 W King St, Boone, NC 28607",
+      category: "clothing",
+      rating: 4.3,
+      phone: "+18288655444",
+      hours: "Mon–Sat 10am–6pm, Sun 12pm–5pm",
+      tags: ["boutique", "local", "apparel"],
+      mapsQuery: "Boone+Belles+617+W+King+St+Boone+NC"
+    },
+    {
+      id: "lucky-penny",
+      name: "Lucky Penny",
+      address: "693 W King St, Boone, NC 28607",
+      category: "clothing",
+      rating: 4.2,
+      phone: "+18282647369",
+      hours: "Mon–Sat 10am–7pm, Sun 11am–5pm",
+      tags: ["vintage", "thrift", "unique"],
+      mapsQuery: "Lucky+Penny+693+W+King+St+Boone+NC"
+    },
+    {
+      id: "apotheca-cannabis",
+      name: "Apotheca Cannabis Dispensary",
+      address: "161 Howard St, Ste C, Boone, NC 28607",
+      category: "dispensary",
+      rating: 4.6,
+      phone: "+18286482800",
+      hours: "Mon–Sat 9am–9pm, Sun 10am–7pm",
+      tags: ["hemp", "CBD", "wellness"],
+      mapsQuery: "Apotheca+Cannabis+161+Howard+St+Boone+NC"
+    },
+    {
+      id: "alpines-farmacopia",
+      name: "Alpine's Farmacopia & Dispensary",
+      address: "135 Hardin St, Boone, NC 28607",
+      category: "dispensary",
+      rating: 4.4,
+      phone: "+18286482920",
+      hours: "Mon–Sat 10am–8pm, Sun 11am–6pm",
+      tags: ["hemp", "herbal", "dispensary"],
+      mapsQuery: "Alpines+Farmacopia+135+Hardin+St+Boone+NC"
+    },
+    {
+      id: "holistic-health-solutions",
+      name: "Holistic Health Solutions",
+      address: "244 Shadowline Dr, Unit B, Boone, NC 28607",
+      category: "dispensary",
+      rating: 4.3,
+      phone: "+18288682073",
+      hours: "Mon–Fri 10am–6pm, Sat 10am–5pm",
+      tags: ["CBD", "holistic", "wellness"],
+      mapsQuery: "Holistic+Health+Solutions+244+Shadowline+Dr+Boone+NC"
+    }
+  ];
+
+  // ── CONFIG ────────────────────────────────────
+  const CATEGORY_ICON = {
+    coffee:     "☕",
+    food:       "🍽️",
+    tattoo:     "🪡",
+    clothing:   "👗",
+    dispensary: "🌿"
+  };
+
+  // Random tiny tilts for hand-placed feel
+  const TILTS = [-0.8, -0.5, -0.3, 0, 0.3, 0.5, 0.8, -0.6, 0.6, -0.4, 0.4, -0.7, 0.7, -0.2, 0.2, -0.9, 0.9, -0.1];
+
+  // ── STATE ─────────────────────────────────────
+  let activeCategory = "all";
+  let activeSort     = "alpha";
+  let searchQuery    = "";
+
+  // ── RENDER ────────────────────────────────────
+  function renderStars(rating) {
+    const full  = Math.floor(rating);
+    const half  = rating % 1 >= 0.5;
+    const empty = 5 - full - (half ? 1 : 0);
+    return "★".repeat(full) + (half ? "½" : "") + "☆".repeat(empty);
+  }
+
+  function renderCard(biz, idx) {
+    const mapsUrl = `https://maps.google.com/?q=${biz.mapsQuery}`;
+    const tilt    = TILTS[idx % TILTS.length];
+    const hasPhone = biz.phone && biz.phone.length > 0;
+
+    return `
+      <article
+        class="card cat-${biz.category}"
+        style="--tilt: ${tilt}deg"
+        data-cat="${biz.category}"
+        data-name="${biz.name.toLowerCase()}"
+        role="listitem"
+      >
+        <div class="card-body">
+          <div class="card-header">
+            <h2 class="card-name">${biz.name}</h2>
+            <span class="card-badge" aria-hidden="true">${CATEGORY_ICON[biz.category] || ""}</span>
+          </div>
+
+          ${biz.rating ? `
+          <div class="card-rating">
+            <span class="stars" aria-label="${biz.rating} stars">${renderStars(biz.rating)}</span>
+            <span class="rating-num">${biz.rating.toFixed(1)}</span>
+          </div>` : ""}
+
+          <a
+            class="card-address"
+            href="${mapsUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open ${biz.name} in Google Maps"
+          >${biz.address}</a>
+
+          ${biz.hours ? `<p class="card-hours">${biz.hours}</p>` : ""}
+
+          <div class="card-tags">
+            ${biz.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+
+          <div class="card-footer">
+            <a
+              class="btn-call${hasPhone ? "" : " hidden"}"
+              href="tel:${biz.phone}"
+              aria-label="Call ${biz.name}"
+            >&#128222; Call</a>
+            <a
+              class="btn-map"
+              href="${mapsUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Map directions to ${biz.name}"
+            >&#128205; Directions</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function getSorted(list) {
+    return [...list].sort((a, b) => {
+      if (activeSort === "rating") return (b.rating || 0) - (a.rating || 0);
+      return a.name.localeCompare(b.name);
+    });
+  }
+
+  function getFiltered(list) {
+    return list.filter(biz => {
+      const catMatch = activeCategory === "all" || biz.category === activeCategory;
+      const searchMatch = !searchQuery ||
+        biz.name.toLowerCase().includes(searchQuery) ||
+        biz.address.toLowerCase().includes(searchQuery) ||
+        biz.tags.some(t => t.toLowerCase().includes(searchQuery));
+      return catMatch && searchMatch;
+    });
+  }
+
+  function renderCards() {
+    const grid    = document.getElementById("grid");
+    const count   = document.getElementById("result-count");
+    const visible = getFiltered(getSorted(BUSINESSES));
+
+    if (visible.length === 0) {
+      grid.innerHTML = `<p class="empty">No businesses found. Try a different search.</p>`;
+      count.textContent = "0 results";
+      return;
+    }
+
+    grid.innerHTML = visible.map((biz, i) => renderCard(biz, i)).join("");
+    count.textContent = `${visible.length} business${visible.length !== 1 ? "es" : ""}`;
+  }
+
+  // ── FILTERS ───────────────────────────────────
+  function initFilters() {
+    // Category buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderCards();
+      });
+    });
+
+    // Sort buttons
+    document.querySelectorAll(".sort-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sort-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeSort = btn.dataset.sort;
+        renderCards();
+      });
+    });
+
+    // Search
+    document.getElementById("search").addEventListener("input", e => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderCards();
+    });
+  }
+
+  // ── INIT ──────────────────────────────────────
+  document.addEventListener("DOMContentLoaded", () => {
+    renderCards();
+    initFilters();
+  });
+</script>
+</body>
+</html>

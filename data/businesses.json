@@ -1,0 +1,200 @@
+[
+  {
+    "id": "drip-coffee",
+    "name": "Drip Coffee Bar",
+    "address": "642 W King St, Boone, NC 28607",
+    "category": "coffee",
+    "rating": 4.1,
+    "phone": "+18288653747",
+    "hours": "Mon–Fri 7am–6pm, Sat–Sun 7am–7pm",
+    "tags": ["espresso", "local", "downtown"],
+    "mapsQuery": "Drip+Coffee+Bar+642+W+King+St+Boone+NC"
+  },
+  {
+    "id": "common-good-espresso",
+    "name": "Common Good Espresso + Nosh Bar",
+    "address": "685 W King St, Boone, NC 28607",
+    "category": "coffee",
+    "rating": 4.4,
+    "phone": "+18287013300",
+    "hours": "Mon–Fri 7am–5pm, Sat–Sun 8am–5pm",
+    "tags": ["espresso", "food", "nosh"],
+    "mapsQuery": "Common+Good+Espresso+Nosh+Bar+685+W+King+St+Boone+NC"
+  },
+  {
+    "id": "rooted-on-king",
+    "name": "Rooted on King",
+    "address": "659 W King St, Boone, NC 28607",
+    "category": "coffee",
+    "rating": 4.3,
+    "phone": "",
+    "hours": "Mon–Sat 7am–6pm, Sun 8am–5pm",
+    "tags": ["coffee", "local", "plants"],
+    "mapsQuery": "Rooted+on+King+659+W+King+St+Boone+NC"
+  },
+  {
+    "id": "mos-cloud-cafe",
+    "name": "Mo's Cloud Cafe",
+    "address": "494 W King St, Boone, NC 28607",
+    "category": "coffee",
+    "rating": 4.2,
+    "phone": "",
+    "hours": "Mon–Fri 7am–7pm, Sat–Sun 8am–7pm",
+    "tags": ["coffee", "cafe", "cozy"],
+    "mapsQuery": "Mo's+Cloud+Cafe+494+W+King+St+Boone+NC"
+  },
+  {
+    "id": "wild-craft-eatery",
+    "name": "Wild Craft Eatery",
+    "address": "506 W King St, Boone, NC 28607",
+    "category": "food",
+    "rating": 4.5,
+    "phone": "+18282627476",
+    "hours": "Tue–Sun 11am–9pm",
+    "tags": ["farm-to-table", "local", "craft"],
+    "mapsQuery": "Wild+Craft+Eatery+506+W+King+St+Boone+NC"
+  },
+  {
+    "id": "the-social-boone",
+    "name": "The Social Boone",
+    "address": "585 W King St, Boone, NC 28607",
+    "category": "food",
+    "rating": 4.0,
+    "phone": "+18288658060",
+    "hours": "Mon–Thu 11am–10pm, Fri–Sat 11am–11pm, Sun 11am–9pm",
+    "tags": ["bar", "burgers", "social"],
+    "mapsQuery": "The+Social+Boone+585+W+King+St+Boone+NC"
+  },
+  {
+    "id": "vidalia",
+    "name": "Vidalia",
+    "address": "831 W King St, Boone, NC 28607",
+    "category": "food",
+    "rating": 4.3,
+    "phone": "+18288656710",
+    "hours": "Tue–Sun 5pm–10pm",
+    "tags": ["southern", "dinner", "upscale"],
+    "mapsQuery": "Vidalia+831+W+King+St+Boone+NC"
+  },
+  {
+    "id": "southend-brewing",
+    "name": "SouthEnd Brewing Co.",
+    "address": "747 W King St, Boone, NC 28607",
+    "category": "food",
+    "rating": 4.1,
+    "phone": "+18288654677",
+    "hours": "Mon–Thu 11am–10pm, Fri–Sat 11am–11pm, Sun 12pm–9pm",
+    "tags": ["brewery", "craft beer", "pub food"],
+    "mapsQuery": "SouthEnd+Brewing+747+W+King+St+Boone+NC"
+  },
+  {
+    "id": "the-local",
+    "name": "The Local",
+    "address": "179 Howard St, Boone, NC 28607",
+    "category": "food",
+    "rating": 4.2,
+    "phone": "+18289638960",
+    "hours": "Mon–Sat 11am–10pm, Sun 11am–9pm",
+    "tags": ["neighborhood", "bar", "local"],
+    "mapsQuery": "The+Local+179+Howard+St+Boone+NC"
+  },
+  {
+    "id": "noble-tattoos",
+    "name": "Noble Tattoos & Piercings",
+    "address": "432 W King St, Boone, NC 28607",
+    "category": "tattoo",
+    "rating": 4.6,
+    "phone": "+18282642001",
+    "hours": "Mon–Sat 11am–8pm, Sun 12pm–6pm",
+    "tags": ["tattoo", "piercing", "custom"],
+    "mapsQuery": "Noble+Tattoos+Piercings+432+W+King+St+Boone+NC"
+  },
+  {
+    "id": "elevated-body-art",
+    "name": "Elevated Body Art",
+    "address": "740 W King St, Boone, NC 28607",
+    "category": "tattoo",
+    "rating": 4.4,
+    "phone": "+18288658744",
+    "hours": "Tue–Sat 11am–7pm",
+    "tags": ["tattoo", "fine line", "artist"],
+    "mapsQuery": "Elevated+Body+Art+740+W+King+St+Boone+NC"
+  },
+  {
+    "id": "primal-flame-tattoo",
+    "name": "Primal Flame Tattoo",
+    "address": "1434 NC-105, Unit 5, Boone, NC 28607",
+    "category": "tattoo",
+    "rating": 4.7,
+    "phone": "+18284143040",
+    "hours": "Mon–Sat 10am–7pm",
+    "tags": ["tattoo", "custom", "experienced"],
+    "mapsQuery": "Primal+Flame+Tattoo+1434+NC-105+Boone+NC"
+  },
+  {
+    "id": "lililu-on-king",
+    "name": "Lililu on King",
+    "address": "549 W King St, Boone, NC 28607",
+    "category": "clothing",
+    "rating": 4.5,
+    "phone": "+18284140900",
+    "hours": "Mon–Sat 10am–7pm, Sun 11am–5pm",
+    "tags": ["boutique", "women's", "fashion"],
+    "mapsQuery": "Lililu+on+King+549+W+King+St+Boone+NC"
+  },
+  {
+    "id": "boone-belles",
+    "name": "Boone Belles",
+    "address": "617 W King St, Boone, NC 28607",
+    "category": "clothing",
+    "rating": 4.3,
+    "phone": "+18288655444",
+    "hours": "Mon–Sat 10am–6pm, Sun 12pm–5pm",
+    "tags": ["boutique", "local", "apparel"],
+    "mapsQuery": "Boone+Belles+617+W+King+St+Boone+NC"
+  },
+  {
+    "id": "lucky-penny",
+    "name": "Lucky Penny",
+    "address": "693 W King St, Boone, NC 28607",
+    "category": "clothing",
+    "rating": 4.2,
+    "phone": "+18282647369",
+    "hours": "Mon–Sat 10am–7pm, Sun 11am–5pm",
+    "tags": ["vintage", "thrift", "unique"],
+    "mapsQuery": "Lucky+Penny+693+W+King+St+Boone+NC"
+  },
+  {
+    "id": "apotheca-cannabis",
+    "name": "Apotheca Cannabis Dispensary",
+    "address": "161 Howard St, Ste C, Boone, NC 28607",
+    "category": "dispensary",
+    "rating": 4.6,
+    "phone": "+18286482800",
+    "hours": "Mon–Sat 9am–9pm, Sun 10am–7pm",
+    "tags": ["hemp", "CBD", "wellness"],
+    "mapsQuery": "Apotheca+Cannabis+161+Howard+St+Boone+NC"
+  },
+  {
+    "id": "alpines-farmacopia",
+    "name": "Alpine's Farmacopia & Dispensary",
+    "address": "135 Hardin St, Boone, NC 28607",
+    "category": "dispensary",
+    "rating": 4.4,
+    "phone": "+18286482920",
+    "hours": "Mon–Sat 10am–8pm, Sun 11am–6pm",
+    "tags": ["hemp", "herbal", "dispensary"],
+    "mapsQuery": "Alpines+Farmacopia+135+Hardin+St+Boone+NC"
+  },
+  {
+    "id": "holistic-health-solutions",
+    "name": "Holistic Health Solutions",
+    "address": "244 Shadowline Dr, Unit B, Boone, NC 28607",
+    "category": "dispensary",
+    "rating": 4.3,
+    "phone": "+18288682073",
+    "hours": "Mon–Fri 10am–6pm, Sat 10am–5pm",
+    "tags": ["CBD", "holistic", "wellness"],
+    "mapsQuery": "Holistic+Health+Solutions+244+Shadowline+Dr+Boone+NC"
+  }
+]
